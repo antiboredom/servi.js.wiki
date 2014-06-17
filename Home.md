@@ -6,9 +6,9 @@
 
 ## Simple Request - Handle Programmatically
 
-`function run(request) {`
-    `request.respond("Hello World");`
-`}`
+`function run(request) {
+    request.respond("Hello World");
+}`
 
 ## Simple Request - Define handler - path
 	
