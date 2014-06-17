@@ -1,8 +1,10 @@
 # Some Initial Documentation
 
 ## Simple Request - Serve any file
-		
-`serveFiles("dirname");`
+
+```javascript
+serveFiles("dirname");
+```
 
 ## Simple Request - Handle Programmatically
 
@@ -14,37 +16,49 @@ function run(request) {
 
 ## Simple Request - Define handler - path
 	
-`route('/handle',myHandler);`
-`function myHandler(request) {`
-	`// Do something`
-`}`
+```javascript
+route('/handle',myHandler);
+function myHandler(request) {
+	// Do something
+}
+```
 
 ## Query String
 
-`request.params.[name of param]`
-		
+```javascript
+request.params.[name of param]
+```
 
 ## Form Handling - POST requests
 
-`request.fields.[name of field]`
+```javascript
+request.fields.[name of field]
+```
 
 ## Database Save Data
 
-`var names = useDatabase("namesdb");`
-`names.add({name: request.params.name});`
+```javascript
+var names = useDatabase("namesdb");
+names.add({name: request.params.name});
+```
 
 ## Do redirect after 
-`request.redirect("/somewhere");`
+
+```javascript
+request.redirect("/somewhere");`
+```
 
 ## Database Get Data
 		
-`var names = useDatabase("namesdb");`
-`names.getAll(callback);    `
+```javascript
+var names = useDatabase("namesdb");
+names.getAll(callback);
 
-`function callback(something) {`
-        `namestext = "";`
-        `for (i =0; i < something.length; i++) {`
-            `namestext += something[i].name + " ";`
-        `}`
-        `request.respond("Hi all the peoples and " + namestext );`
-`}`
+function callback(something) {
+        namestext = "";
+        for (i =0; i < something.length; i++) {
+            namestext += something[i].name + " ";
+        }
+        request.respond("Hi all the peoples and " + namestext );
+}
+```
