@@ -6,6 +6,39 @@
 serveFiles("dirname");
 ```
 
+Typically you'll create a folder inside the main app folder, "public" or something of that sort which will contain any files that should get served.  Any subdirectories will be accessed via the normal server path conventions:
+
+     server.js
+     public
+          |
+          index.html
+          scripts
+               |
+               javascript.js
+          css
+               |
+               styles.css
+          images
+               |
+               index.png
+
+Then use:
+`serveFiles("public");`
+
+URLs would then be:
+
+     http://server_ip:port/index.html
+     http://server_ip:port/scripts/p5.js
+     http://server_ip:port/css/styles.css
+     http://server_ip:port/images/fancy.png
+
+or relative URLs
+
+     /index.html
+     /scripts/p5.js
+     /css/styles.css
+     /images/fancy.png
+
 ## Simple Request - Handle Programmatically
 
 ```javascript
