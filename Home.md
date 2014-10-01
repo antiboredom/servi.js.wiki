@@ -95,3 +95,44 @@ function callback(something) {
         request.respond("Hi all the peoples and " + namestext );
 }
 ```
+
+## Templates
+
+You can render the data retrieved into an HTML file for display as well. By default, Servi uses the EJS template rendering system which is a way that you can actually write JavaScript code to bind data within HTML:
+
+```javascript
+// Create or use the existing database
+var infoDB = useDatabase("namescities");
+
+route('/viewdata',viewData);
+
+function viewData(request) 
+{
+	infoDB.getAll(gotData);    
+
+	function gotData(theData) {
+		// Give the data from the database a name that we can access in our template
+		var toRender = {cityData: theData};
+		//  Render it
+		request.render("template.html",toRender);
+	}
+}
+```
+
+```html		
+<html>
+  <head>
+    <title>Names and Cities</title>
+  </head>
+  <body>
+    <h1>Names and Cities</h1>
+    
+	  <% for (i = 0; i < cityData.length; i++) { %>
+    	<%= cityData[i].name %> lives in <%= cityData[i].city %><br />
+    <% } %>
+
+  </body>
+</html>		
+```
+		
+As you can see, the HTML contains JavaScript code to access the data we are passing in. This code is surrounded by <% and %> symbols. We use <= variable %> to print or output data.
