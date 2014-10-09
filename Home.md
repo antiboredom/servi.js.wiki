@@ -96,6 +96,28 @@ function callback(something) {
 }
 ```
 
+You can limit the query to a certain number of results by including that number in the query.  This would return 100 results at most:
+
+```javascript
+names.getAll(callback,100);
+```
+
+You can sort the query results by using an object containing the attribute you want to sort on with a 1 or -1 to indicate ascending or descending order:
+
+You can limit the query to a certain number of results by including that number in the query.  This would return 100 results at most:
+
+You can limit the query to a certain number of results by including that number in the query.  This would return 100 results at most:
+
+Assuming the database contains objects such as this:
+```javascript
+[{"timestamp":1412886065906,"data":"420","_id":"w98zLstrdb0O9LUQ"},{"timestamp":1412886065910,"data":"418","_id":"Qq78mF9MY67Q9uyR"},{"timestamp":1412886065914,"data":"418","_id":"QBLYrX2EPtGKOHbE"},{"timestamp":1412886065919,"data":"417","_id":"7BVAhQxAAWy88cRq"},{"timestamp":1412886065927,"data":"417","_id":"9mZyIkoMftOqytXN"}]
+```
+
+You can sort the results like this, returning the last 100 results
+```javascript
+names.getAll(callback,100,{timestamp: -1});
+```
+
 ## Templates
 
 You can render the data retrieved into an HTML file for display as well. By default, Servi uses the EJS template rendering system which is a way that you can actually write JavaScript code to bind data within HTML:
