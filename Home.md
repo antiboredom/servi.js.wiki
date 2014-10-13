@@ -56,6 +56,13 @@ function myHandler(request) {
 }
 ```
 
+## request Object
+Contains all kinds of goodies
+```
+var util = require('util');
+console.log(util.inspect(request));
+```
+
 ## Query String
 
 ```javascript
