@@ -133,9 +133,14 @@ names.getAll(callback,100,{timestamp: -1});
 
 ## Search in Database
 ```
+var db = useDatabase("something");
+
+/* Database contains:
 {name: "Marce", other: "some data"}
 {name: "Other Person", other: "blah data"}
+*/
 
+// Search for "Marce" in "name" field:
 var key = "name";
 var value = "Marce";
 db.search(key, value, gotIt);
