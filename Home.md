@@ -131,6 +131,38 @@ You can sort the results like this, returning the last 100 results
 names.getAll(callback,100,{timestamp: -1});
 ```
 
+## Search in Database
+```
+{name: "Marce", other: "some data"}
+{name: "Other Person", other: "blah data"}
+
+var key = "name";
+var value = "Marce";
+db.search(key, value, gotIt);
+
+function gotIt(data) {
+	console.log("Got " + data[0].other);
+}
+```
+
+## One result from database using _id
+```
+var commentsdb = useDatabase("comments");
+
+/* Database contains
+{"name":"shawn","comment":"blah","_id":"1gtQqUVl1OIStGBn"}
+{"name":"Joe","comment":"Miami","_id":"27xy64WKuuHv13AF"}
+{"name":"shawn","comment":"hello","_id":"5EtqSRexBcVb3UAI"}
+{"name":"Frank","comment":"Brooklyn","_id":"MGtvZP9zMmHnZWi0"}
+*/
+
+var someId = "1gtQqUVl1OIStGBn";
+commentsdb.getOne(someId, gotIt);
+function gotIt(data) {
+	console.log("Got " + data.comment);
+}
+```
+
 ## Templates
 
 You can render the data retrieved into an HTML file for display as well. By default, Servi uses the EJS template rendering system which is a way that you can actually write JavaScript code to bind data within HTML:
