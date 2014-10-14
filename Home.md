@@ -75,6 +75,15 @@ request.params.[name of param]
 request.fields.[name of field]
 ```
 
+## Routes with variables (RESTian routes)
+```javascript
+route(/smething/:id/:otherthing, dosomething);
+
+function dosomething(request) {
+        var id = request.params.id;
+        var otherthing = request.params.otherthing;
+}
+
 ## Database Save Data
 
 ```javascript
