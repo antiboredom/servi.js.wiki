@@ -63,6 +63,15 @@ var util = require('util');
 console.log(util.inspect(request));
 ```
 
+## Serve a static file
+```
+route("/index", serveIndex);
+
+function serveIndex(request) {
+  request.serveFile("public/index.html");
+}
+```
+
 ## Query String
 
 ```javascript
