@@ -53,7 +53,15 @@ function run(request) {
 route('/handle',myHandler);
 function myHandler(request) {
 	// Do something
+        request.respond("Something has been done");
 }
+```
+
+## Respond with JSON
+
+```javascript
+request.header("application/json");
+request.respond(JSON.stringify(data));
 ```
 
 ## request Object
