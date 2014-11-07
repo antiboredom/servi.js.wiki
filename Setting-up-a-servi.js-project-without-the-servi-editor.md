@@ -16,7 +16,7 @@ To work with Servi, you are first going to want to become familiar with using th
  
 When you open Terminal, you will see something like:
 
-![Terminal](images/terminal.png)
+![Terminal](https://raw.githubusercontent.com/wiki/lmccart/itp-creative-js/images/terminal.png)
 
 The blinking cursor is the "prompt", where you can execute a command.  Here is a list of some common commands you'll need.
 
