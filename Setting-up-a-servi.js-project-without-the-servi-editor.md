@@ -63,7 +63,7 @@ This is barely scratching the surface of [what you can do with unix commands](ht
   $ node servi.js
   ```
 
-5. You should see the Terminal print `Server has started on port 8080`. If you visit `localhost:8000` in your browser, you should see the page says "Hello World". To stop your program running, hold down CTRL while you press X, followed by C.
+5. You should see the Terminal print `Server has started on port 8080`. If you visit `http://localhost:8080` in your browser, you should see the page says "Hello World". To stop your program running, hold down CTRL while you press X, followed by C.
 
 #Hello Serve Files
 
@@ -71,7 +71,9 @@ The above program prints "Hello World", but if we want to serve static files (HT
 
 1. First, make a new folder within your current project folder. This folder will hold all the static files you want servi to serve. You can name it anything you like, but the name "public" is common, representing the fact that the files in this folder will be publicly viewable when you run your server (as opposed to the servi.js code which runs but isn't displayed directly).
 
-2. Replace the code in your servi.js file above with:
+2. Servi is set up to recognize a page called index.html as the home page in a directory. Create an HTML page called "index.html" and save it in your "public" (or whatever you named it) directory. Here's a simple HTML page you can copy-paste: https://github.com/robynitp/networkedmedia/blob/master/1-html/basic.html.
+
+3. Replace the code in your servi.js file above with:
 
   ```javascript
   var servi = require('servi');
@@ -84,9 +86,15 @@ The above program prints "Hello World", but if we want to serve static files (HT
   start();
   ```
 
-3. The `serveFiles("public");` line should have the name of the new folder you just created in quotes. In this case, that name is "public".
+4. The `serveFiles("public");` line should have the name of the new folder you just created in quotes. In this case, that name is "public".
 
-4. Run your program:
+5. Run your program. If you visit `http://localhost:8080`, you should see the contents of the index page.
+
   ```javascript
   $ node servi.js
   ```
+  ![](http://i.imgur.com/bCLpaZ5.png)
+
+6. If you have other html pages with titles other than "index" in your public folder, you can change the address on the browser navigation bar, adding the name of the file you want to view at the end. For example, if you had a file called "other.html", you would view it like this:
+
+  ![](http://i.imgur.com/jL46Hid.png)
