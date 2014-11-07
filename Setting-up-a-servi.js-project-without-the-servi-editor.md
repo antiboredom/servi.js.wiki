@@ -88,5 +88,5 @@ The above program prints "Hello World", but if we want to serve static files (HT
 
 4. Run your program:
   ```javascript
-  node servi.js
+  $ node servi.js
   ```
