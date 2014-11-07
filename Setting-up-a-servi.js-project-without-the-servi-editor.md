@@ -27,12 +27,9 @@ The blinking cursor is the "prompt", where you can execute a command.  Here is a
 This is barely scratching the surface of [what you can do with unix commands](http://mally.stanford.edu/~sr/computing/basic-unix.html). We will come back to this tool in a moment when we need to install and run servi projects.
 
 
-#Installing Servi
-
-1. Install node.js. Visit [nodejs.org](http://nodejs.org/), click "INSTALL", and follow the steps.
-
-
 # Hello World
+
+0. Install node.js. Visit [nodejs.org](http://nodejs.org/), click "INSTALL", and follow the steps.
 
 1. Create a new folder for your project. Use Terminal to navigate to the folder.
   ```
@@ -69,3 +66,27 @@ This is barely scratching the surface of [what you can do with unix commands](ht
 5. You should see the Terminal print `Server has started on port 8080`. If you visit `localhost:8000` in your browser, you should see the page says "Hello World". To stop your program running, hold down CTRL while you press X, followed by C.
 
 #Hello Serve Files
+
+The above program prints "Hello World", but if we want to serve static files (HTML, CSS, JS pages) we will have to change the program a little bit.
+
+1. First, make a new folder within your current project folder. This folder will hold all the static files you want servi to serve. You can name it anything you like, but the name "public" is common, representing the fact that the files in this folder will be publicly viewable when you run your server (as opposed to the servi.js code which runs but isn't displayed directly).
+
+2. Replace the code in your servi.js file above with:
+
+  ```javascript
+  var servi = require('servi');
+  var app = new servi(true);
+
+  port(8080);
+
+  serveFiles("public"); // name of new folder
+ 
+  start();
+  ```
+
+3. The `serveFiles("public");` line should have the name of the new folder you just created in quotes. In this case, that name is "public".
+
+4. Run your program:
+  ```javascript
+  node servi.js
+  ```
