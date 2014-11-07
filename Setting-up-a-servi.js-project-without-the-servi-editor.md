@@ -30,22 +30,40 @@ This is barely scratching the surface of [what you can do with unix commands](ht
 #Installing Servi
 
 1. Install node.js. Visit [nodejs.org](http://nodejs.org/), click "INSTALL", and follow the steps.
-2. Install the servi.js library. Open Terminal, and type the following line. (Start after the $ symbol. Command line instructions are normally shown with the $ symbol at the beginning of each new line, it just represents the stuff you see at the beginning of the line when you open Terminal, so you don't type it in.)
+
+
+# Hello World
+
+1. Create a new folder for your project. Use Terminal to navigate to the folder.
+  ```
+  $ cd /path/to/your/folder
+  ```
+
+2. Install the servi.js module. Open Terminal, and type the following line. (Start after the $ symbol. Command line instructions are normally shown with the $ symbol at the beginning of each new line, it just represents the stuff you see at the beginning of the line when you open Terminal, so you don't type it in.)
   ```
   $ sudo npm install servi -g
   ```
+
+
 3. Create a new JavaScript file, let's call it servi.js. Place this code inside:
-```javascript
-var servi = require('servi');
-var app = new servi(true);
+  ```javascript
+  var servi = require('servi');
+  var app = new servi(true);
 
-port(8080);
+  port(8080);
 
-route('/', requestHandler);
+  route('/', requestHandler);
 
-function requestHandler(request) {
-    request.respond("Hello World");
-}
+  function requestHandler(request) {
+      request.respond("Hello World");
+  }
 
-start();
-```
+  start();
+  ```
+
+4. To run your program, type:
+  ```
+  $ node servi.js
+  ```
+
+5. You should see the Terminal print `Server has started on port 8080`. If you visit `localhost:8000` in your browser, you should see the page says "Hello World". To stop your program running, hold down CTRL while you press X, followed by C.
