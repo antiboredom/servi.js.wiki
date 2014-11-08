@@ -12,7 +12,7 @@ ITP student Sam Lavigne and faculty member Shawn Van Every developed [Servi.js](
 
 
 #Terminal
-To work with Servi, you are first going to want to become familiar with using the "command line". The terminal provides "shell" access to your computer.  You can browse directories and execute applications via text-based commands. In Mac OS X or Linux, you can access the command line using a program called Terminal. In Windows, you will need to install your own command line program like [Cywin](https://cygwin.com/install.html).
+To work with Servi, you are first going to want to become familiar with using the "command line". The terminal provides "shell" access to your computer.  You can browse directories and execute applications via text-based commands. In Mac OS X or Linux, you can access the command line using a program called Terminal. In Windows, you will need to install your own command line program like [Cywin](https://cygwin.com/install.html), then [install ssh](http://www.youtube.com/watch?v=CwYSvvGaiWU) on it.
  
 When you open Terminal, you will see something like:
 
