@@ -38,7 +38,7 @@ This is barely scratching the surface of [what you can do with unix commands](ht
 
 2. Install the servi.js module. Open Terminal, and type the following line. (Start after the $ symbol. Command line instructions are normally shown with the $ symbol at the beginning of each new line, it just represents the stuff you see at the beginning of the line when you open Terminal, so you don't type it in.)
   ```
-  $ sudo npm install servi -g
+  $ npm install servi
   ```
 
 
