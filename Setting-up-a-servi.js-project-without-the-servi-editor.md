@@ -42,7 +42,7 @@ This is barely scratching the surface of [what you can do with unix commands](ht
   ```
 
 
-3. Create a new JavaScript file, let's call it servi.js. Place this code inside:
+3. Create a new JavaScript file, let's call it server.js. Place this code inside:
   ```javascript
   var servi = require('servi');
   var app = new servi(true);
@@ -60,7 +60,7 @@ This is barely scratching the surface of [what you can do with unix commands](ht
 
 4. To run your program, type:
   ```
-  $ node servi.js
+  $ node server.js
   ```
 
 5. You should see the Terminal print `Server has started on port 8080`. If you visit `http://localhost:8080` in your browser, you should see the page says "Hello World". To stop your program running, hold down CTRL while you press X, followed by C.
@@ -69,11 +69,11 @@ This is barely scratching the surface of [what you can do with unix commands](ht
 
 The above program prints "Hello World", but if we want to serve static files (HTML, CSS, JS pages) we will have to change the program a little bit.
 
-1. First, make a new folder within your current project folder. This folder will hold all the static files you want servi to serve. You can name it anything you like, but the name "public" is common, representing the fact that the files in this folder will be publicly viewable when you run your server (as opposed to the servi.js code which runs but isn't displayed directly).
+1. First, make a new folder within your current project folder. This folder will hold all the static files you want servi to serve. You can name it anything you like, but the name "public" is common, representing the fact that the files in this folder will be publicly viewable when you run your server (as opposed to the server.js code which runs but isn't displayed directly).
 
 2. Servi is set up to recognize a page called index.html as the home page in a directory. Create an HTML page called "index.html" and save it in your "public" (or whatever you named it) directory. Here's a simple HTML page you can copy-paste: https://github.com/robynitp/networkedmedia/blob/master/1-html/basic.html.
 
-3. Replace the code in your servi.js file above with:
+3. Replace the code in your server.js file above with:
 
   ```javascript
   var servi = require('servi');
@@ -91,10 +91,12 @@ The above program prints "Hello World", but if we want to serve static files (HT
 5. Run your program. If you visit `http://localhost:8080`, you should see the contents of the index page.
 
   ```javascript
-  $ node servi.js
+  $ node server.js
   ```
   ![](http://i.imgur.com/bCLpaZ5.png)
 
 6. If you have other html pages with titles other than "index" in your public folder, you can change the address on the browser navigation bar, adding the name of the file you want to view at the end. For example, if you had a file called "other.html", you would view it like this:
 
   ![](http://i.imgur.com/jL46Hid.png)
+
+7. To stop running your program type ctrl+x, then ctrl+c. If you refresh the page in your browser, you should see it doesn't load. You do not need to stop and restart your app if you just change the files in you public folder. However, if you changes the code in server.js, you will need to stop and restart in order to see it take effect.
