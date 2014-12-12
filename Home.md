@@ -109,6 +109,14 @@ var names = useDatabase("namesdb");
 names.add({name: request.params.name});
 ```
 
+## Database Save Data with Callback
+```
+var names = useDatabase("namesdb");
+names.add({name: request.params.name}, function(dbEntry) {
+        console.log("New Entry ID: " + dbEntry._id);
+});
+```
+
 ## Do redirect after 
 
 ```javascript
